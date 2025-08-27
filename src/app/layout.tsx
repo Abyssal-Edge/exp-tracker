@@ -1,6 +1,9 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "./../styles/globals.css";
+import Navbar from "@/components/Navbar";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +28,19 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gradient-to-br from-gray-50 to-gray-200 min-h-screen`}
       >
-        {children}
+        <Navbar />
+        <main className="mx-auto max-w-4xl px-4 py-8">
+          {children}
+        </main>
+        <footer className="w-full mt-12 py-6 border-t text-center text-sm text-secondary bg-white/80">
+          <div className="mx-auto max-w-4xl px-4">
+            &copy; {new Date().getFullYear()} Expense Tracker. All rights reserved.
+            <span className="mx-2">|</span>
+            <a href="https://github.com/" target="_blank" rel="noopener" className="hover:text-blue-600">GitHub</a>
+          </div>
+        </footer>
       </body>
     </html>
   );
