@@ -1,6 +1,7 @@
 "use client";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/lib/firebase";
+import Image from "next/image";
 
 export default function ProfilePage() {
   const [user] = useAuthState(auth);
@@ -15,7 +16,7 @@ export default function ProfilePage() {
       <h2 className="text-2xl font-bold mb-4 text-center">Profile</h2>
       <div className="flex flex-col items-center gap-4">
         {user.photoURL ? (
-          <img src={user.photoURL} alt="avatar" className="w-20 h-20 rounded-full border border-gray-300 shadow" />
+          <Image src={user.photoURL} alt="avatar" width={80} height={80} className="w-20 h-20 rounded-full border border-gray-300 shadow" />
         ) : (
           <span className="w-20 h-20 flex items-center justify-center rounded-full bg-blue-100 text-blue-700 text-3xl font-bold border border-gray-300 shadow">
             {user.displayName ? user.displayName[0] : "U"}

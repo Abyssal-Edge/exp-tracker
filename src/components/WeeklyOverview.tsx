@@ -6,7 +6,8 @@ import { formatCurrency } from "@/lib/utils";
 import { format, startOfWeek, endOfWeek } from "date-fns";
 
 export default function WeeklyOverview({ uid }: { uid: string }) {
-  const [expenses, setExpenses] = useState<any[]>([]);
+  type Expense = { amount?: number|string; category?: string };
+  const [expenses, setExpenses] = useState<Array<Expense>>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,9 +20,9 @@ export default function WeeklyOverview({ uid }: { uid: string }) {
       where("date", "<=", format(weekEnd, "yyyy-MM-dd"))
     );
     const unsub = onSnapshot(q, (snap) => {
-      const list: any[] = [];
-      snap.forEach((d) => list.push(d.data()));
-      setExpenses(list);
+  const list: Expense[] = [];
+  snap.forEach((d) => list.push(d.data() as Expense));
+  setExpenses(list);
       setLoading(false);
     });
     return () => { setLoading(true); unsub(); };
@@ -30,13 +31,15 @@ export default function WeeklyOverview({ uid }: { uid: string }) {
   const total = expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
   const byCategory: Record<string, number> = {};
   expenses.forEach(e => {
-    byCategory[e.category] = (byCategory[e.category] || 0) + Number(e.amount || 0);
+    if (e.category) {
+      byCategory[e.category] = (byCategory[e.category] || 0) + Number(e.amount || 0);
+    }
   });
   const topCategories = Object.entries(byCategory).sort((a, b) => b[1] - a[1]).slice(0, 3);
 
   return (
     <div className="card mb-8">
-      <h3 className="text-xl font-bold text-gray-900 mb-2">This Week's Overview</h3>
+  <h3 className="text-xl font-bold text-gray-900 mb-2">This Week&apos;s Overview</h3>
       {loading ? (
         <div className="flex items-center justify-center py-8">
           <svg className="animate-spin h-8 w-8 text-blue-600" viewBox="0 0 24 24">

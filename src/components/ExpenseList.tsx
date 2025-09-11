@@ -22,7 +22,7 @@ export default function ExpenseList({ uid }: { uid: string }) {
     const unsub = onSnapshot(q, (snap) => {
       const list: Expense[] = [];
       snap.forEach((d) => {
-        const data = d.data() as any;
+        const data = d.data() as Omit<Expense, 'id'>;
         list.push({ id: d.id, ...data });
       });
       setItems(list);

@@ -14,8 +14,10 @@ export default function CategoryChart({ uid }: { uid: string }) {
     const unsub = onSnapshot(collection(db, "users", uid, "expenses"), (snap) => {
       const sums: Record<string, number> = {};
       snap.forEach((d) => {
-        const { amount, category } = d.data() as any;
-        sums[category] = (sums[category] || 0) + Number(amount || 0);
+        const data = d.data() as { amount?: number|string; category?: string };
+        if (data.category) {
+          sums[data.category] = (sums[data.category] || 0) + Number(data.amount || 0);
+        }
       });
       setData(sums);
       setLoading(false);
